@@ -1300,7 +1300,7 @@ footer .wrap > p { border-top: 1px solid color-mix(in oklab, var(--paper) 12%, t
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
 .tabbar,#fbtn,#fbd,#appback,.hwa{display:none}
 @media(max-width:820px){
-body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;overflow-x:hidden;background:var(--bg)}
+body{-webkit-tap-highlight-color:transparent;background:var(--bg)}html{scroll-behavior:auto!important}header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fff!important}.hero-visual .tile,.card{will-change:auto!important}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:90}
 .top,footer,.wa-float,#sp,#mb,#nav,.skip,.hero-visual{display:none!important}
 header{top:env(safe-area-inset-top,0px)}header.hide{transform:none!important}
@@ -2253,7 +2253,7 @@ function route(){
 /* Gentle pointer-based drift on hero artistic tiles */
 (function(){
   const root = document.getElementById('hero-float');
-  if(!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!root || innerWidth<=900 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const tiles = [...root.querySelectorAll('.tile')];
   let mx = 0, my = 0, tx = 0, ty = 0;
   window.addEventListener('pointermove', e => {
